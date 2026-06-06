@@ -1,0 +1,212 @@
+:root {
+  --color-Very-Dark-Grayish-Blue: hsl(217, 19%, 35%);
+  --color-Desaturated-Dark-Blue: hsl(214, 17%, 51%);
+  --color-Grayish-Blue: hsl(212, 23%, 69%);
+  --color-Light-Grayish-Blue: hsl(210, 46%, 95%);
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  font-family: "Manrope", sans-serif;
+  font-weight: 500;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-Light-Grayish-Blue);
+  color: var(--color-Very-Dark-Grayish-Blue);
+  font-size: calc(0.8125rem);
+}
+main {
+  display: flex;
+  flex-direction: column;
+  max-width: calc(20.4rem);
+  border-radius: calc(0.8rem);
+  box-shadow: 0 calc(1.25rem) calc(2.5rem) rgba(201, 213, 225, 0.5);
+  overflow: hidden;
+}
+h1,
+h2 {
+  font-weight: 700;
+}
+h3 {
+  letter-spacing: 0.4em;
+  font-weight: 500;
+}
+
+/* IMAGE */
+.drawers-img {
+  display: block;
+  width: 100%;
+  height: calc(13rem);
+  object-fit: cover;
+}
+
+/* DESCRIPTION */
+.description {
+  position: relative;
+  background-color: white;
+  min-height: calc(20rem);
+}
+.description-txt {
+  padding-block: calc(2rem) calc(1rem);
+  padding-inline: calc(2rem);
+}
+.description-txt h1 {
+  font-size: calc(1.05rem);
+  line-height: 1.5;
+  margin-block-end: calc(1rem);
+}
+.description-txt p {
+  color: var(--color-Desaturated-Dark-Blue);
+  line-height: 1.65;
+}
+
+/* SHARE */
+.share {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: calc(1rem);
+  padding-inline: calc(2rem);
+}
+.share.normal {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: calc(1rem) calc(0.8rem);
+  padding-inline: calc(2rem);
+}
+.share-information {
+  display: flex;
+  align-items: center;
+  gap: calc(1rem);
+}
+.avatar-img {
+  width: calc(2.5rem);
+  height: calc(2.5rem);
+  border-radius: 50%;
+}
+.avatar-name {
+  font-size: calc(0.875rem);
+  margin-block-end: calc(0.2rem);
+}
+.avatar-date {
+  color: var(--color-Grayish-Blue);
+}
+
+/* BUTTON */
+.btn {
+  position: relative;
+  width: calc(2rem);
+  height: calc(2rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-Light-Grayish-Blue);
+  border-radius: 50%;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.share-btn {
+  width: calc(0.9rem);
+  pointer-events: none;
+}
+
+/* MOBILE ACTIVE BAR */
+.share.active {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: calc(1rem);
+  padding-inline: calc(2rem);
+  background-color: var(--color-Very-Dark-Grayish-Blue);
+  color: white;
+}
+.share.active.show {
+  display: flex;
+}
+.btn-mobile {
+  width: calc(2rem);
+  height: calc(2rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-Desaturated-Dark-Blue);
+  border-radius: 50%;
+  cursor: pointer;
+}
+.icons-active {
+  display: flex;
+  align-items: center;
+  gap: calc(1.2rem);
+}
+.icon-active {
+  width: calc(1.1rem);
+}
+.hidden {
+  display: none !important;
+}
+.active-desktop {
+  display: none;
+}
+
+/* DESKTOP */
+@media (min-width: 48rem) {
+  main {
+    flex-direction: row;
+    max-width: calc(45rem);
+    overflow: visible;
+  }
+  .drawers-img {
+    width: calc(17rem);
+    height: 100%;
+    object-fit: cover;
+    flex-shrink: 0;
+    border-radius: calc(0.8rem) 0 0 calc(0.8rem) ;
+  }
+  .description {
+    border-radius: 0 calc(0.8rem) calc(0.8rem) 0;
+    overflow: visible;
+    flex: 1;
+    min-height: calc(15rem);
+  }
+  .share.active {
+    display: none !important;
+  }
+  /* Tooltip desktop */
+  .active-desktop {
+    position: absolute;
+    bottom: calc(100% + 0.75rem);
+    right: calc(-1rem);
+    background-color: var(--color-Very-Dark-Grayish-Blue);
+    color: white;
+    padding-block: calc(0.8rem);
+    padding-inline: calc(1.5rem);
+    border-radius: calc(0.6rem);
+    white-space: nowrap;
+    display: none;
+    align-items: center;
+  }
+  .active-desktop.show {
+    display: flex;
+  }
+
+  /* ARROW */
+  .active-desktop::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    right: calc(1.5rem);
+    border-left: calc(0.6rem) solid transparent;
+    border-right: calc(0.6rem) solid transparent;
+    border-top: calc(0.6rem) solid var(--color-Very-Dark-Grayish-Blue);
+  }
+}
